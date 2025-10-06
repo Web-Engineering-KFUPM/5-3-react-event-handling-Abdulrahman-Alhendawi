@@ -3,19 +3,25 @@ import TaskList from "./TaskList";
 
 export default function TaskApp() {
   const [text, setText] = useState("");
+  const [tasks, setTasks] = useState([]);
 
   const handleSubmit = () => {
-    // Submit behavior (Task 2) to be implemented later
+    // Prevent empty submissions
+    if (!text || text.trim() === "") return;
+
+    const newTask = { id: Date.now(), text: text.trim() };
+    setTasks((prev) => [...prev, newTask]);
+    setText("");
   };
 
   
   const handleDelete = (id) => {
-    // TODO: filter tasks by id to remove the clicked one
+    setTasks((prev) => prev.filter((t) => t.id !== id));
   };
 
   
   const handleClearAll = () => {
-    // TODO: set tasks to empty array
+    setTasks([]);
   };
 
   return (
@@ -40,9 +46,9 @@ export default function TaskApp() {
       {/* Show current input value (Task 1 requirement) */}
       <p className="currentText">{text}</p>
 
-      {/*Render Task List and Enable Delete */}
-      {/*Pass tasks and onDelete */}
-      <TaskList /* tasks={tasks} onDelete={handleDelete} */ />
+  {/*Render Task List and Enable Delete */}
+  {/*Pass tasks and onDelete */}
+  <TaskList tasks={tasks} onDelete={handleDelete} />
 
       {/*Clear All */}
       <div className="footerRow">

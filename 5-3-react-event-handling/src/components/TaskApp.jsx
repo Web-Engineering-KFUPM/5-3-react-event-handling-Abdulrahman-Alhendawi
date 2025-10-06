@@ -21,7 +21,10 @@ export default function TaskApp() {
 
   
   const handleClearAll = () => {
-    setTasks([]);
+    // Confirm with the user before clearing all tasks
+    if (tasks.length === 0) return;
+    const ok = window.confirm("Clear all tasks? This cannot be undone.");
+    if (ok) setTasks([]);
   };
 
   return (
@@ -52,7 +55,11 @@ export default function TaskApp() {
 
       {/*Clear All */}
       <div className="footerRow">
-        <button className="btn btn--ghost" onClick={handleClearAll}>
+        <button
+          className="btn btn--ghost"
+          onClick={handleClearAll}
+          disabled={tasks.length === 0}
+        >
           Clear All
         </button>
       </div>
